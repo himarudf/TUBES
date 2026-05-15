@@ -24,9 +24,6 @@ func selectionSort(list []Aktivitas, byDampak bool) ([]Aktivitas, int) {
 	n := len(a)
 	langkah := 0
 
-	fmt.Println("\n  >> Proses Selection Sort (cari MAX, tukar ke posisi depan):")
-	fmt.Println()
-
 	for i := 0; i < n-1; i++ {
 		maxIdx := i
 		for j := i + 1; j < n; j++ {
@@ -37,13 +34,7 @@ func selectionSort(list []Aktivitas, byDampak bool) ([]Aktivitas, int) {
 		}
 		if maxIdx != i {
 			a[i], a[maxIdx] = a[maxIdx], a[i]
-			fmt.Printf("     Iterasi %d: Tukar posisi[%d] '%s' (nilai=%.0f) <-> posisi[%d] '%s' (nilai=%.0f)\n",
-				i+1, i, a[maxIdx].Nama, getNilai(a[maxIdx], byDampak),
-				maxIdx, a[i].Nama, getNilai(a[i], byDampak))
-		} else {
-			fmt.Printf("     Iterasi %d: Posisi[%d] '%s' sudah di tempat yang benar\n",
-				i+1, i, a[i].Nama)
-		}
+		} 
 	}
 
 	return a, langkah
@@ -59,9 +50,6 @@ func insertionSort(list []Aktivitas, byDampak bool) ([]Aktivitas, int) {
 	copy(a, list)
 	n := len(a)
 	langkah := 0
-
-	fmt.Println("\n  >> Proses Insertion Sort (ambil elemen, sisipkan ke posisi yang tepat):")
-	fmt.Println()
 
 	for i := 1; i < n; i++ {
 		curr := a[i]
@@ -116,7 +104,6 @@ func menuPengurutan() {
 	switch algo {
 	case 1:
 		hasil, langkah = selectionSort(daftarAktivitas, byDampak)
-		fmt.Printf("\n  >> Selesai. Total perbandingan: %d | Kompleksitas: O(n²)\n", langkah)
 	case 2:
 		hasil, langkah = insertionSort(daftarAktivitas, byDampak)
 		fmt.Printf("\n  >> Selesai. Total pergeseran: %d | Kompleksitas: O(n²)\n", langkah)
