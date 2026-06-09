@@ -126,3 +126,35 @@ func pilihFrekuensi() string {
 		fmt.Println("  [!] Pilih antara 1-4.")
 	}
 }
+
+// =============================================
+// PILIH AKTIVITAS DARI REFERENSI
+// =============================================
+
+func pilihAktivitasDariReferensi(kategori string) *AktivitasReferensi {
+	daftar := referensiAktivitas[kategori]
+
+	fmt.Printf("  Pilih Aktivitas (%s):\n", kategori)
+	for i, r := range daftar {
+		if r.Emisi < 0 {
+			fmt.Printf("    %2d. %-40s | Emisi: %+.2f kgCO2 | Dampak: %d/10 (positif!)\n",
+				i+1, r.Nama, r.Emisi, r.Dampak)
+		} else {
+			fmt.Printf("    %2d. %-40s | Emisi: %.2f kgCO2  | Dampak: %d/10\n",
+				i+1, r.Nama, r.Emisi, r.Dampak)
+		}
+	}
+	fmt.Printf("    %2d. Lainnya (input manual)\n", len(daftar)+1)
+
+	for {
+		n := inputInt(fmt.Sprintf("  Pilihan (1-%d): ", len(daftar)+1))
+		if n >= 1 && n <= len(daftar) {
+			ref := daftar[n-1]
+			return &ref
+		}
+		if n == len(daftar)+1 {
+			return nil // input manual
+		}
+		fmt.Printf("  [!] Pilih antara 1-%d.\n", len(daftar)+1)
+	}
+}

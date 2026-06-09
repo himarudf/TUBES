@@ -64,6 +64,5 @@ func menuUtama() {
 // =============================================
 
 func main() {
-	seedData()
 	menuUtama()
 }
